@@ -5,7 +5,11 @@ import pg from 'pg';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../data');
-const STORE_PATH = path.join(DATA_DIR, 'runtime-store.json');
+const STORE_PATH = process.env.VERCEL
+  ? '/tmp/jansahayak-runtime-store.json'
+  : path.join(DATA_DIR, 'runtime-store.json');
+
+let memoryFallbackStore = null;
 
 const SEED_DATA = {
   users: [],
@@ -64,9 +68,17 @@ async function getPgPool() {
 }
 
 function readLocalStore() {
+  if (memoryFallbackStore && process.env.VERCEL) {
+    return memoryFallbackStore;
+  }
   if (!fs.existsSync(STORE_PATH)) {
-    fs.writeFileSync(STORE_PATH, JSON.stringify(SEED_DATA, null, 2), 'utf8');
-    return structuredClone(SEED_DATA);
+    const initial = structuredClone(SEED_DATA);
+    try {
+      fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2), 'utf8');
+    } catch {
+      memoryFallbackStore = initial;
+    }
+    return initial;
   }
   try {
     const raw = fs.readFileSync(STORE_PATH, 'utf8');
@@ -87,7 +99,12 @@ function readLocalStore() {
 }
 
 function writeLocalStore(data) {
-  fs.writeFileSync(STORE_PATH, JSON.stringify(data, null, 2), 'utf8');
+  memoryFallbackStore = data;
+  try {
+    fs.writeFileSync(STORE_PATH, JSON.stringify(data, null, 2), 'utf8');
+  } catch {
+    // Keep in-memory fallback when filesystem is read-only
+  }
 }
 
 function genId(prefix) {

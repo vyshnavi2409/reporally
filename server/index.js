@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -404,6 +407,21 @@ app.post('/api/auth/google/demo', async (req, res) => {
   return ok(res, { token, user, isDemoOAuth: true });
 });
 
-app.listen(PORT, () => {
-  console.log(`JanSahayak AI server listening on http://localhost:${PORT}`);
-});
+// Serve built Vite frontend for single-service Node/Render deployments
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDist = path.resolve(__dirname, '../client/dist');
+if (!process.env.VERCEL && fs.existsSync(path.join(clientDist, 'index.html'))) {
+  app.use(express.static(clientDist));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/')) return next();
+    return res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`JanSahayak AI server listening on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
