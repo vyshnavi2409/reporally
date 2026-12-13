@@ -1,4 +1,7 @@
-import SCHEMES from '../data/schemes.json' with { type: 'json' };
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const SCHEMES = require('../data/schemes.json');
 
 const MULTILINGUAL_SYNONYMS = {
   farmer: ['farmer', 'kisan', 'agriculture', 'crop', 'land', 'rythu', 'రైతు', 'వ్యవసాయం', 'భూమి', 'किसान', 'खेती'],

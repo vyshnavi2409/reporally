@@ -1,4 +1,7 @@
-import DEPARTMENTS from '../data/departments.json' with { type: 'json' };
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const DEPARTMENTS = require('../data/departments.json');
 
 export function getAllDepartments() {
   return DEPARTMENTS;
