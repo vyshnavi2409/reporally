@@ -1,0 +1,733 @@
+[
+  {
+    "id": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "shortName": "PM-KISAN",
+    "localNames": {
+      "te": "ప్రధాన మంత్రి కిసాన్ సమ్మాన్ నిధి (PM-KISAN)",
+      "hi": "प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)"
+    },
+    "ministry": "Ministry of Agriculture & Farmers Welfare",
+    "stateScope": "ALL",
+    "category": "Agriculture",
+    "benefitSummary": "Direct income support of Rs. 6,000 per year in three equal installments of Rs. 2,000 directly into the farmer's bank account.",
+    "benefitAmount": "₹6,000 / year",
+    "officialPortal": "https://pmkisan.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "pmkisan.gov.in",
+    "applicationMode": "Online Portal / CSC / State Nodal Officer",
+    "applicationSteps": [
+      "Visit pmkisan.gov.in and select 'New Farmer Registration' or visit your nearest CSC.",
+      "Choose Rural or Urban Farmer, enter Aadhaar-linked bank details and landholding survey number.",
+      "Upload land record (RoR / Pattadar Passbook) and complete e-KYC.",
+      "Track approval status under 'Beneficiary Status' on the official portal."
+    ],
+    "documentsRequired": [
+      { "name": "Aadhaar Card (for e-KYC verification)", "purpose": "Identity & DBT seeding", "mandatory": true },
+      { "name": "Landholding Record (RoR / Pattadar Passbook)", "purpose": "Verify cultivable land ownership", "mandatory": true },
+      { "name": "Bank Passbook (DBT-enabled account)", "purpose": "Receive ₹2,000 installments", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Farmer Full Name", "simpleExplanation": "Write your full name exactly as printed on your bank passbook and land record.", "example": "Rameshwar Reddy", "sensitive": false },
+      { "key": "state", "label": "State & District", "simpleExplanation": "Select the state and district where your agricultural land is located.", "example": "Telangana - Nalgonda", "sensitive": false },
+      { "key": "landParcelRef", "label": "Land Survey / Khata Reference", "simpleExplanation": "The survey or khata number shown on your land passbook.", "example": "Sy. No. 142/B (2 Acres)", "sensitive": false },
+      { "key": "bankIfsc", "label": "Bank IFSC Code", "simpleExplanation": "The 11-character code printed on the first page of your bank passbook.", "example": "SBIN0001234", "sensitive": false }
+    ],
+    "keywords": ["farmer", "kisan", "agriculture", "land", "crop", "రైతు", "వ్యవసాయం", "భూమి", "కిసాన్", "किसान", "खेती", "जमीन", "pm kisan"],
+    "rules": [
+      { "id": "r1", "label": "Occupation must be Farmer / Cultivator", "field": "occupation", "operator": "eq", "value": "farmer" },
+      { "id": "r2", "label": "Must own cultivable agricultural land (> 0 ha)", "field": "ownsLandHectares", "operator": "gt", "value": 0 },
+      { "id": "r3", "label": "Annual family income within small/marginal threshold (<= ₹2,50,000)", "field": "annualIncomeINR", "operator": "lte", "value": 250000 }
+    ]
+  },
+  {
+    "id": "rythu-bharosa-ts",
+    "name": "Rythu Bharosa — Telangana Farmer Investment Support",
+    "shortName": "Rythu Bharosa (TS)",
+    "localNames": {
+      "te": "రైతు భరోసా (తెలంగాణ రైతు పెట్టుబడి సహాయం)",
+      "hi": "रायथु भरोसा (तेलंगाना किसान निवेश सहायता)"
+    },
+    "ministry": "Department of Agriculture, Government of Telangana",
+    "stateScope": "Telangana",
+    "category": "Agriculture",
+    "benefitSummary": "Seasonal crop investment assistance per acre for farmers owning cultivable agricultural land in Telangana.",
+    "benefitAmount": "₹12,000 / acre / yr",
+    "officialPortal": "https://rythubharosa.telangana.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "rythubharosa.telangana.gov.in",
+    "applicationMode": "Mandal Agriculture Office (AEO) / MeeSeva",
+    "applicationSteps": [
+      "Verify your Pattadar Passbook and land extent on the Dharani / Bhu Bharati portal.",
+      "Submit bank account & cultivation details to your Mandal Agriculture Extension Officer (AEO).",
+      "Confirm crop sowing verification during Kharif and Rabi seasons.",
+      "Receive seasonal DBT investment support in your linked bank account."
+    ],
+    "documentsRequired": [
+      { "name": "Telangana Pattadar Passbook / Land Record", "purpose": "Verify cultivable acres in Telangana", "mandatory": true },
+      { "name": "Bank Passbook", "purpose": "Direct Benefit Transfer credit", "mandatory": true },
+      { "name": "Identity Verification Card", "purpose": "Confirm resident farmer status", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Pattadar Name", "simpleExplanation": "Name of the landholder as printed on the Telangana Pattadar Passbook.", "example": "Srinivas Rao", "sensitive": false },
+      { "key": "district", "label": "District & Mandal", "simpleExplanation": "Write your Telangana district and mandal name.", "example": "Warangal / Hanamkonda", "sensitive": false },
+      { "key": "landParcelRef", "label": "Passbook / Survey Number", "simpleExplanation": "Your Pattadar passbook number or survey number (do not share private passwords).", "example": "T08120045123 (2 Acres)", "sensitive": false }
+    ],
+    "keywords": ["rythu", "bharosa", "telangana", "farmer", "acre", "crop", "రైతు", "భరోసా", "తెలంగాణ", "ఎకరాలు", "రైతులకు", "किसान", "तेलंगाना"],
+    "rules": [
+      { "id": "r1", "label": "Resident / landholder in Telangana", "field": "state", "operator": "eq", "value": "Telangana" },
+      { "id": "r2", "label": "Occupation must be Farmer", "field": "occupation", "operator": "eq", "value": "farmer" },
+      { "id": "r3", "label": "Owns cultivable agricultural land (> 0 ha)", "field": "ownsLandHectares", "operator": "gt", "value": 0 }
+    ]
+  },
+  {
+    "id": "ayushman-bharat",
+    "name": "Ayushman Bharat — Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+    "shortName": "Ayushman Bharat PM-JAY",
+    "localNames": {
+      "te": "ఆయుష్మాన్ భారత్ - పిఎం జయ్ (₹5 లక్షల ఆరోగ్య బీమా)",
+      "hi": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (₹5 लाख)"
+    },
+    "ministry": "Ministry of Health & Family Welfare (NHA)",
+    "stateScope": "ALL",
+    "category": "Healthcare",
+    "benefitSummary": "Cashless secondary and tertiary hospitalization coverage up to Rs. 5,00,000 per family per year at empanelled public and private hospitals (universal for citizens aged 70+).",
+    "benefitAmount": "₹5,00,000 / year",
+    "officialPortal": "https://beneficiary.nha.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "beneficiary.nha.gov.in",
+    "applicationMode": "PM-JAY Beneficiary Portal / Ayushman App / Empanelled Hospital",
+    "applicationSteps": [
+      "Visit beneficiary.nha.gov.in or open the Ayushman App.",
+      "Check family eligibility using mobile OTP or Ration Card / Senior Citizen (70+) option.",
+      "Complete e-KYC and download your Ayushman Card.",
+      "Present the Ayushman Card at any empanelled hospital for cashless treatment."
+    ],
+    "documentsRequired": [
+      { "name": "Ration Card / Family ID", "purpose": "Verify household linkage", "mandatory": true },
+      { "name": "Age / Identity Proof (Mandatory for 70+ Vaya Vandana)", "purpose": "Verify identity and age", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Head of Family / Senior Name", "simpleExplanation": "Full name of the person applying for the Ayushman health card.", "example": "Lakshmi Devi", "sensitive": false },
+      { "key": "age", "label": "Age (Years)", "simpleExplanation": "Citizens aged 70+ qualify universally regardless of income.", "example": "72", "sensitive": false },
+      { "key": "district", "label": "District & Block", "simpleExplanation": "Your current residential district for local hospital empanelment.", "example": "Karimnagar", "sensitive": false }
+    ],
+    "keywords": ["health", "hospital", "medical", "insurance", "treatment", "ayushman", "ఆరోగ్యం", "ఆసుపత్రి", "బీమా", "వైద్యం", "स्वास्थ्य", "अस्पताल", "इलाज", "आयुष्मान"],
+    "rules": [
+      { "id": "r1", "label": "BPL / SECC Household", "field": "isBPL", "operator": "boolTrue", "value": true, "orGroup": "qualify" },
+      { "id": "r2", "label": "Low-income household (<= ₹2,50,000/yr)", "field": "annualIncomeINR", "operator": "lte", "value": 250000, "orGroup": "qualify" },
+      { "id": "r3", "label": "Universal Senior Citizen Cover (Age >= 70)", "field": "age", "operator": "gte", "value": 70, "orGroup": "qualify" }
+    ]
+  },
+  {
+    "id": "ignoaps",
+    "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+    "shortName": "Old Age Pension",
+    "localNames": {
+      "te": "వృద్ధాప్య పెన్షన్ పథకం (IGNOAPS)",
+      "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना"
+    },
+    "ministry": "Ministry of Rural Development (NSAP)",
+    "stateScope": "ALL",
+    "category": "Pension",
+    "benefitSummary": "Monthly social security pension for senior citizens belonging to Below Poverty Line or low-income households (topped up by states).",
+    "benefitAmount": "₹200–₹2,016 / month",
+    "officialPortal": "https://nsap.nic.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "nsap.nic.in",
+    "applicationMode": "Gram Panchayat / Municipal Office / UMANG",
+    "applicationSteps": [
+      "Collect the Old Age Pension application form from your Gram Panchayat or Ward Office.",
+      "Attach age proof, BPL/income certificate, and bank passbook copy.",
+      "Submit for verification by the Block / Municipal Social Welfare Officer.",
+      "Once sanctioned, receive monthly pension via Direct Benefit Transfer."
+    ],
+    "documentsRequired": [
+      { "name": "Age Proof (Voter ID / Birth / School Certificate)", "purpose": "Confirm age is 60 years or older", "mandatory": true },
+      { "name": "BPL Card or Income Certificate", "purpose": "Verify household income eligibility", "mandatory": true },
+      { "name": "Bank / Post Office Passbook", "purpose": "Monthly pension credit", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Applicant Full Name", "simpleExplanation": "Name of the senior citizen applying for monthly pension.", "example": "Ramulu Goud", "sensitive": false },
+      { "key": "age", "label": "Completed Age", "simpleExplanation": "Must be at least 60 completed years.", "example": "66", "sensitive": false },
+      { "key": "bankIfsc", "label": "Bank / Post Office IFSC", "simpleExplanation": "Bank branch code where pension money should be deposited.", "example": "SBIN0004321", "sensitive": false }
+    ],
+    "keywords": ["old age", "senior", "pension", "elderly", "వృద్ధాప్య", "పెన్షన్", "ముసలి", "बुजुर्ग", "पेंशन", "वृद्धावस्था"],
+    "rules": [
+      { "id": "r1", "label": "Age must be 60 years or above", "field": "age", "operator": "gte", "value": 60 },
+      { "id": "r2", "label": "BPL Household", "field": "isBPL", "operator": "boolTrue", "value": true, "orGroup": "income" },
+      { "id": "r3", "label": "Annual income <= ₹1,00,000", "field": "annualIncomeINR", "operator": "lte", "value": 100000, "orGroup": "income" }
+    ]
+  },
+  {
+    "id": "cheyutha-pension-ts",
+    "name": "Cheyutha Social Security Pension (Telangana)",
+    "shortName": "Cheyutha Pension (TS)",
+    "localNames": {
+      "te": "చేయూత సామాజిక భద్రత పెన్షన్ (తెలంగాణ)",
+      "hi": "चेयुथा सामाजिक सुरक्षा पेंशन (तेलंगाना)"
+    },
+    "ministry": "SERP / Dept. of Rural Development, Govt. of Telangana",
+    "stateScope": "Telangana",
+    "category": "Pension",
+    "benefitSummary": "Monthly financial pension support for elderly citizens (57+), widows, single women, and differently-abled residents in Telangana.",
+    "benefitAmount": "₹2,016–₹4,016 / month",
+    "officialPortal": "https://www.aasara.telangana.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "aasara.telangana.gov.in",
+    "applicationMode": "Mandal Parishad Office / Praja Palana / MeeSeva",
+    "applicationSteps": [
+      "Submit your application at Praja Palana / Gram Sabha or Mandal Parishad Office.",
+      "Provide Telangana White Ration Card / Income proof and age proof.",
+      "Complete biometric or officer field verification.",
+      "Track sanction status through your Mandal office."
+    ],
+    "documentsRequired": [
+      { "name": "Telangana Ration Card / Residence Proof", "purpose": "Verify Telangana residence & low income", "mandatory": true },
+      { "name": "Age Proof", "purpose": "Confirm age >= 57 years", "mandatory": true },
+      { "name": "Bank / Post Office Account", "purpose": "Monthly pension credit", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Beneficiary Name", "simpleExplanation": "Full name as shown on your ration card.", "example": "Satyamma", "sensitive": false },
+      { "key": "district", "label": "Telangana District & Village/Ward", "simpleExplanation": "Your village or municipal ward in Telangana.", "example": "Nizamabad - Bodhan", "sensitive": false }
+    ],
+    "keywords": ["cheyutha", "aasara", "pension", "telangana", "చేయూత", "ఆసరా", "పెన్షన్", "తెలంగాణ"],
+    "rules": [
+      { "id": "r1", "label": "Must reside in Telangana", "field": "state", "operator": "eq", "value": "Telangana" },
+      { "id": "r2", "label": "Age 57 years or above", "field": "age", "operator": "gte", "value": 57 },
+      { "id": "r3", "label": "BPL Household", "field": "isBPL", "operator": "boolTrue", "value": true, "orGroup": "income" },
+      { "id": "r4", "label": "Annual income <= ₹2,00,000", "field": "annualIncomeINR", "operator": "lte", "value": 200000, "orGroup": "income" }
+    ]
+  },
+  {
+    "id": "ignwps",
+    "name": "Indira Gandhi National Widow Pension Scheme (IGNWPS)",
+    "shortName": "Widow Pension",
+    "localNames": {
+      "te": "వితంతు పెన్షన్ పథకం (IGNWPS)",
+      "hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना"
+    },
+    "ministry": "Ministry of Rural Development (NSAP)",
+    "stateScope": "ALL",
+    "category": "Pension",
+    "benefitSummary": "Monthly financial pension for widowed women aged 40 to 79 years from BPL / low-income households.",
+    "benefitAmount": "₹300–₹2,016 / month",
+    "officialPortal": "https://nsap.nic.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "nsap.nic.in",
+    "applicationMode": "Gram Panchayat / Municipal Office / Social Welfare Dept.",
+    "applicationSteps": [
+      "Obtain the Widow Pension form from your Gram Panchayat or Municipal Office.",
+      "Attach spouse death certificate, age proof, and BPL/income certificate.",
+      "Submit to the local Social Welfare Officer for verification.",
+      "Receive monthly pension directly in your bank account."
+    ],
+    "documentsRequired": [
+      { "name": "Husband's Death Certificate", "purpose": "Verify widow status", "mandatory": true },
+      { "name": "Age Proof (40–79 years)", "purpose": "Verify age eligibility", "mandatory": true },
+      { "name": "BPL / Income Certificate & Bank Passbook", "purpose": "Verify income & DBT account", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Applicant Full Name", "simpleExplanation": "Write your full name as printed on your bank passbook.", "example": "Kamala Devi", "sensitive": false },
+      { "key": "age", "label": "Age (40–79)", "simpleExplanation": "Widow pension covers ages 40 to 79 (80+ transitions to senior pension).", "example": "54", "sensitive": false }
+    ],
+    "keywords": ["widow", "vidhwa", "pension", "woman", "వితంతువు", "పెన్షన్", "विधवा", "पेंशन"],
+    "rules": [
+      { "id": "r1", "label": "Gender must be Female", "field": "gender", "operator": "eq", "value": "female" },
+      { "id": "r2", "label": "Marital status must be Widow", "field": "maritalStatus", "operator": "eq", "value": "widow" },
+      { "id": "r3", "label": "Age must be at least 40 years", "field": "age", "operator": "gte", "value": 40 },
+      { "id": "r4", "label": "Age must be <= 79 years", "field": "age", "operator": "lte", "value": 79 },
+      { "id": "r5", "label": "BPL Household", "field": "isBPL", "operator": "boolTrue", "value": true, "orGroup": "income" },
+      { "id": "r6", "label": "Annual income <= ₹1,00,000", "field": "annualIncomeINR", "operator": "lte", "value": 100000, "orGroup": "income" }
+    ]
+  },
+  {
+    "id": "igndps",
+    "name": "Indira Gandhi National Disability Pension Scheme (IGNDPS)",
+    "shortName": "Disability Pension",
+    "localNames": {
+      "te": "దివ్యాంగుల పెన్షన్ పథకం (IGNDPS)",
+      "hi": "इंदिरा गांधी राष्ट्रीय दिव्यांग पेंशन योजना"
+    },
+    "ministry": "Ministry of Rural Development (NSAP)",
+    "stateScope": "ALL",
+    "category": "Pension",
+    "benefitSummary": "Monthly pension assistance for adult persons with severe or multiple disabilities from low-income/BPL families.",
+    "benefitAmount": "₹300–₹4,016 / month",
+    "officialPortal": "https://nsap.nic.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "nsap.nic.in",
+    "applicationMode": "District Social Welfare Office / UDID Portal",
+    "applicationSteps": [
+      "Obtain a UDID / Medical Board Disability Certificate (minimum 40–80% as per state norms).",
+      "Apply at your Gram Panchayat, Municipal Ward Office, or State Welfare Portal.",
+      "Submit BPL/income proof and bank account details.",
+      "Receive monthly pension via DBT upon sanction."
+    ],
+    "documentsRequired": [
+      { "name": "UDID Card / Medical Disability Certificate", "purpose": "Verify benchmark disability", "mandatory": true },
+      { "name": "BPL Card or Income Certificate", "purpose": "Income eligibility", "mandatory": true },
+      { "name": "Bank Passbook", "purpose": "Direct Benefit Transfer", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Applicant Name", "simpleExplanation": "Name as printed on your UDID or medical certificate.", "example": "Mahesh Kumar", "sensitive": false }
+    ],
+    "keywords": ["disability", "divyang", "handicapped", "pension", "దివ్యాంగ", "వికలాంగ", "दिव्यांग", "विकलांग"],
+    "rules": [
+      { "id": "r1", "label": "Person with certified disability", "field": "hasDisability", "operator": "boolTrue", "value": true },
+      { "id": "r2", "label": "Age 18 years or above", "field": "age", "operator": "gte", "value": 18 },
+      { "id": "r3", "label": "BPL Household", "field": "isBPL", "operator": "boolTrue", "value": true, "orGroup": "income" },
+      { "id": "r4", "label": "Annual income <= ₹1,00,000", "field": "annualIncomeINR", "operator": "lte", "value": 100000, "orGroup": "income" }
+    ]
+  },
+  {
+    "id": "pmay-g",
+    "name": "Pradhan Mantri Awaas Yojana — Gramin (PMAY-G)",
+    "shortName": "PM Awas Gramin",
+    "localNames": {
+      "te": "ప్రధాన మంత్రి ఆవాస్ యోజన - గ్రామీణ (ఇళ్ల పథకం)",
+      "hi": "प्रधानमंत्री आवास योजना - ग्रामीण (पक्का मकान)"
+    },
+    "ministry": "Ministry of Rural Development",
+    "stateScope": "ALL",
+    "category": "Housing",
+    "benefitSummary": "Financial assistance of Rs. 1.20 lakh (plain areas) to Rs. 1.30 lakh (hilly/difficult areas) plus MGNREGA wage support to build a pucca house in rural areas.",
+    "benefitAmount": "₹1,20,000 – ₹1,30,000",
+    "officialPortal": "https://pmayg.nic.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "pmayg.nic.in",
+    "applicationMode": "Gram Sabha / Awaas+ Portal / Block Office",
+    "applicationSteps": [
+      "Verify inclusion in the Awaas+ / SECC rural housing priority list at your Gram Panchayat.",
+      "Submit job card, bank account, and consent at the Block Development Office.",
+      "Receive funds in 3 geo-tagged construction milestones (plinth, lintel, roof).",
+      "Claim 90/95 days of unskilled labour wages under MGNREGA."
+    ],
+    "documentsRequired": [
+      { "name": "Rural Residence / Gram Sabha Verification", "purpose": "Confirm rural household without pucca house", "mandatory": true },
+      { "name": "MGNREGA Job Card (if available)", "purpose": "Additional labour wage support", "mandatory": false },
+      { "name": "Bank Passbook", "purpose": "Installment transfers", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Head of Household Name", "simpleExplanation": "Name of the family member (preferably woman head) applying for housing.", "example": "Anitha Bai", "sensitive": false },
+      { "key": "district", "label": "Village, Block & District", "simpleExplanation": "Exact rural village and gram panchayat name.", "example": "Suryapet - Chivvemla", "sensitive": false }
+    ],
+    "keywords": ["house", "housing", "awas", "home", "rural", "village", "ఇల్లు", "గ్రామీణ", "आवास", "मकान", "घर", "ग्रामीण"],
+    "rules": [
+      { "id": "r1", "label": "Household must be in a Rural area", "field": "areaType", "operator": "eq", "value": "rural" },
+      { "id": "r2", "label": "BPL Household", "field": "isBPL", "operator": "boolTrue", "value": true, "orGroup": "income" },
+      { "id": "r3", "label": "Annual income <= ₹2,00,000", "field": "annualIncomeINR", "operator": "lte", "value": 200000, "orGroup": "income" }
+    ]
+  },
+  {
+    "id": "pmay-u",
+    "name": "Pradhan Mantri Awas Yojana — Urban (PMAY-U 2.0)",
+    "shortName": "PM Awas Urban",
+    "localNames": {
+      "te": "ప్రధాన మంత్రి ఆవాస్ యోజన - పట్టణ",
+      "hi": "प्रधानमंत्री आवास योजना - शहरी"
+    },
+    "ministry": "Ministry of Housing & Urban Affairs",
+    "stateScope": "ALL",
+    "category": "Housing",
+    "benefitSummary": "Housing assistance and interest subsidy up to Rs. 2.50 lakh for EWS and LIG families residing in urban cities and towns.",
+    "benefitAmount": "Up to ₹2,50,000",
+    "officialPortal": "https://pmaymis.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "pmaymis.gov.in",
+    "applicationMode": "PMAY-U Portal / Urban Local Body (ULB) / CSC",
+    "applicationSteps": [
+      "Visit pmaymis.gov.in and select 'Apply for PMAY-U 2.0'.",
+      "Choose your component (BLC, AHP, or Interest Subsidy ISS).",
+      "Upload urban address proof, income proof, and family details.",
+      "Track approval through your Municipal Corporation / ULB."
+    ],
+    "documentsRequired": [
+      { "name": "Urban Residence Proof (Electricity/Water bill or Voter ID)", "purpose": "Verify urban municipal residence", "mandatory": true },
+      { "name": "Income Certificate (EWS <= ₹3L / LIG <= ₹6L)", "purpose": "Verify income slab", "mandatory": true },
+      { "name": "Bank Account Details", "purpose": "Subsidy credit", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "district", "label": "City / Town & Ward", "simpleExplanation": "Name of your municipality or municipal corporation and ward number.", "example": "Hyderabad - Ward 14", "sensitive": false }
+    ],
+    "keywords": ["urban", "city", "house", "flat", "awas", "పట్టణ", "ఇల్లు", "शहरी", "मकान", "फ्लैट"],
+    "rules": [
+      { "id": "r1", "label": "Household must be in an Urban area", "field": "areaType", "operator": "eq", "value": "urban" },
+      { "id": "r2", "label": "Annual family income <= ₹6,00,000 (EWS/LIG)", "field": "annualIncomeINR", "operator": "lte", "value": 600000 }
+    ]
+  },
+  {
+    "id": "nfsa-ration",
+    "name": "National Food Security Act — Priority Ration Card (NFSA / PMGKAY)",
+    "shortName": "NFSA Ration Card",
+    "localNames": {
+      "te": "జాతీయ ఆహార భద్రత రేషన్ కార్డు (ఉచిత బియ్యం)",
+      "hi": "राष्ट्रीय खाद्य सुरक्षा राशन कार्ड (मुफ्त राशन)"
+    },
+    "ministry": "Department of Food & Public Distribution",
+    "stateScope": "ALL",
+    "category": "Food Security",
+    "benefitSummary": "Free monthly food grains (5 kg per person for Priority Households; 35 kg per family for Antyodaya) through Fair Price Shops.",
+    "benefitAmount": "5–35 kg Free Grain / mo",
+    "officialPortal": "https://nfsa.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "nfsa.gov.in",
+    "applicationMode": "State Food & Civil Supplies Portal / MeeSeva / CSC",
+    "applicationSteps": [
+      "Visit your State Food & Civil Supplies portal or nearest CSC / MeeSeva.",
+      "Fill in head-of-family (senior woman) and household member details.",
+      "Upload residence proof and household income declaration.",
+      "Collect digital Ration Card once verified by the Food Inspector."
+    ],
+    "documentsRequired": [
+      { "name": "Residence Proof (Electricity/Water bill or Rent Agreement)", "purpose": "Verify local Fair Price Shop jurisdiction", "mandatory": true },
+      { "name": "Household Income Proof / BPL Record", "purpose": "Confirm Priority Household eligibility", "mandatory": true },
+      { "name": "Passport-size Photo of Senior Woman Head", "purpose": "Card issuance", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Head of Household (Eldest Woman)", "simpleExplanation": "Under NFSA, the eldest woman (18+) is recorded as Head of Household.", "example": "Padma Rani", "sensitive": false }
+    ],
+    "keywords": ["ration", "food", "rice", "wheat", "pds", "grain", "రేషన్", "బియ్యం", "ఆహారం", "राशन", "अनाज", "चावल", "गेहूं"],
+    "rules": [
+      { "id": "r1", "label": "BPL Household", "field": "isBPL", "operator": "boolTrue", "value": true, "orGroup": "income" },
+      { "id": "r2", "label": "Annual household income <= ₹1,80,000", "field": "annualIncomeINR", "operator": "lte", "value": 180000, "orGroup": "income" }
+    ]
+  },
+  {
+    "id": "nsp-post-matric",
+    "name": "NSP Post-Matric Scholarship (SC / ST / OBC / EWS)",
+    "shortName": "NSP Scholarship",
+    "localNames": {
+      "te": "పోస్ట్ మెట్రిక్ స్కాలర్‌షిప్ (SC/ST/OBC/EWS)",
+      "hi": "राष्ट्रीय छात्रवृत्ति (पोस्ट-मैट्रिक स्कॉलरशिप)"
+    },
+    "ministry": "Ministry of Social Justice & Empowerment / Tribal Affairs",
+    "stateScope": "ALL",
+    "category": "Education",
+    "benefitSummary": "Tuition fee reimbursement plus annual academic maintenance allowance for Class 11 to PhD students from SC, ST, OBC, or EWS categories.",
+    "benefitAmount": "Fees + ₹3,000–₹13,500/yr",
+    "officialPortal": "https://scholarships.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "scholarships.gov.in",
+    "applicationMode": "National Scholarship Portal (NSP) / State ePASS",
+    "applicationSteps": [
+      "Complete One-Time Registration (OTR) on scholarships.gov.in.",
+      "Select the relevant Post-Matric scheme and enter college & previous marks details.",
+      "Upload Caste Certificate, Income Certificate, and Fee Receipt.",
+      "Submit to your college nodal officer for online verification."
+    ],
+    "documentsRequired": [
+      { "name": "Caste / Category Certificate (SC/ST/OBC/EWS)", "purpose": "Verify reserved/EWS category", "mandatory": true },
+      { "name": "Parent Annual Income Certificate (<= ₹2.5L)", "purpose": "Verify family income limit", "mandatory": true },
+      { "name": "College Bonafide & Fee Receipt", "purpose": "Confirm current enrollment", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Student Full Name", "simpleExplanation": "Write your name exactly as printed on your 10th marks memo.", "example": "Kiran Kumar", "sensitive": false },
+      { "key": "institutionName", "label": "School / College Name", "simpleExplanation": "Official name of the institution where you are currently studying.", "example": "Govt Degree College, Hyderabad", "sensitive": false }
+    ],
+    "keywords": ["student", "scholarship", "college", "study", "education", "fees", "విద్యార్థి", "స్కాలర్షిప్", "చదువు", "छात्र", "छात्रवृत्ति", "पढ़ाई", "कॉलेज"],
+    "rules": [
+      { "id": "r1", "label": "Occupation must be Student", "field": "occupation", "operator": "eq", "value": "student" },
+      { "id": "r2", "label": "Age between 15 and 30 years", "field": "age", "operator": "gte", "value": 15 },
+      { "id": "r3", "label": "Age <= 30 years", "field": "age", "operator": "lte", "value": 30 },
+      { "id": "r4", "label": "Belongs to SC, ST, OBC, or EWS category", "field": "category", "operator": "in", "value": ["SC", "ST", "OBC", "EWS"] },
+      { "id": "r5", "label": "Annual family income <= ₹2,50,000", "field": "annualIncomeINR", "operator": "lte", "value": 250000 }
+    ]
+  },
+  {
+    "id": "central-sector-scholarship",
+    "name": "PM-USP Central Sector Scheme of Scholarship for College Students",
+    "shortName": "Central Sector Scholarship",
+    "localNames": {
+      "te": "కేంద్ర రంగ కళాశాల విద్యార్థి స్కాలర్‌షిప్ (PM-USP)",
+      "hi": "केंद्रीय क्षेत्र कॉलेज छात्रवृत्ति योजना (PM-USP)"
+    },
+    "ministry": "Ministry of Education (Dept. of Higher Education)",
+    "stateScope": "ALL",
+    "category": "Education",
+    "benefitSummary": "Merit-cum-means scholarship of Rs. 12,000/year for graduation and Rs. 20,000/year for post-graduation across all categories.",
+    "benefitAmount": "₹12,000 – ₹20,000 / yr",
+    "officialPortal": "https://scholarships.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "scholarships.gov.in",
+    "applicationMode": "National Scholarship Portal (scholarships.gov.in)",
+    "applicationSteps": [
+      "Verify you scored above the 80th percentile in your Class 12 Board examination.",
+      "Register on scholarships.gov.in and select PM-USP Central Sector Scholarship.",
+      "Upload Class 12 marksheet and parental income certificate (<= ₹4.5 lakh).",
+      "Have your college verify your regular enrollment."
+    ],
+    "documentsRequired": [
+      { "name": "Class 12 Marks Memo (80th percentile+)", "purpose": "Verify academic merit", "mandatory": true },
+      { "name": "Family Income Certificate (<= ₹4.5L)", "purpose": "Verify income ceiling", "mandatory": true },
+      { "name": "Bank Passbook", "purpose": "Annual DBT credit", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "institutionName", "label": "University / Degree College", "simpleExplanation": "Your regular full-time degree or postgraduate college.", "example": "Osmania University", "sensitive": false }
+    ],
+    "keywords": ["college", "merit", "scholarship", "degree", "student", "స్కాలర్షిప్", "కళాశాల", "డిగ్రీ", "छात्रवृत्ति", "कॉलेज"],
+    "rules": [
+      { "id": "r1", "label": "Occupation must be Student", "field": "occupation", "operator": "eq", "value": "student" },
+      { "id": "r2", "label": "Age at least 17 years", "field": "age", "operator": "gte", "value": 17 },
+      { "id": "r3", "label": "Age <= 28 years", "field": "age", "operator": "lte", "value": 28 },
+      { "id": "r4", "label": "Annual family income <= ₹4,50,000", "field": "annualIncomeINR", "operator": "lte", "value": 450000 }
+    ]
+  },
+  {
+    "id": "sukanya-samriddhi",
+    "name": "Sukanya Samriddhi Yojana (Girl Child Savings Scheme)",
+    "shortName": "Sukanya Samriddhi",
+    "localNames": {
+      "te": "సుకన్య సమృద్ధి యోజన (ఆడపిల్లల పొదుపు పథకం)",
+      "hi": "सुकन्या समृद्धि योजना (बालिका बचत)"
+    },
+    "ministry": "Ministry of Finance",
+    "stateScope": "ALL",
+    "category": "Women & Child",
+    "benefitSummary": "Government-backed high-interest tax-free savings account for a girl child's education and future security (deposits from Rs. 250/year).",
+    "benefitAmount": "8.2% p.a. Tax-Free",
+    "officialPortal": "https://www.indiapost.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "indiapost.gov.in",
+    "applicationMode": "Any India Post Office or Authorized Public/Private Bank",
+    "applicationSteps": [
+      "Visit your nearest Post Office or authorized bank branch.",
+      "Fill out the Sukanya Samriddhi account opening form with parent/guardian details.",
+      "Submit the girl child's birth certificate and initial deposit (min Rs. 250).",
+      "Collect the SSY passbook."
+    ],
+    "documentsRequired": [
+      { "name": "Girl Child's Birth Certificate", "purpose": "Verify child's age is 10 years or below", "mandatory": true },
+      { "name": "Parent/Guardian Identity & Address Proof", "purpose": "KYC for account guardian", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Parent / Guardian Full Name", "simpleExplanation": "Natural or legal guardian opening the account for the girl child.", "example": "Suresh Babu", "sensitive": false }
+    ],
+    "keywords": ["girl", "daughter", "child", "sukanya", "savings", "ఆడపిల్ల", "కూతురు", "సుకన్య", "बेटी", "बच्ची", "सुकन्या"],
+    "rules": [
+      { "id": "r1", "label": "Parent/Guardian of a girl child", "field": "hasGirlChild", "operator": "boolTrue", "value": true },
+      { "id": "r2", "label": "Girl child age must be 10 years or below", "field": "girlChildAge", "operator": "lte", "value": 10 }
+    ]
+  },
+  {
+    "id": "pmmvy",
+    "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "shortName": "PM Matru Vandana",
+    "localNames": {
+      "te": "ప్రధాన మంత్రి మాతృ వందన యోజన (గర్భిణీ సహాయం)",
+      "hi": "प्रधानमंत्री मातृ वंदना योजना (मातृत्व सहायता)"
+    },
+    "ministry": "Ministry of Women & Child Development",
+    "stateScope": "ALL",
+    "category": "Women & Child",
+    "benefitSummary": "Maternity cash incentive of Rs. 5,000 (Rs. 6,000 for second girl child) to support nutrition and rest for pregnant & lactating mothers.",
+    "benefitAmount": "₹5,000 – ₹6,000",
+    "officialPortal": "https://pmmvy.wcd.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "pmmvy.wcd.gov.in",
+    "applicationMode": "Anganwadi Centre / ASHA Worker / PMMVY Portal",
+    "applicationSteps": [
+      "Register pregnancy at your nearest Anganwadi Centre or Health Sub-Centre.",
+      "Receive your MCP (Mother & Child Protection) Card.",
+      "Submit application with bank passbook via Anganwadi worker or pmmvy.wcd.gov.in.",
+      "Installments are credited after ANC checkups and child immunization."
+    ],
+    "documentsRequired": [
+      { "name": "Mother & Child Protection (MCP) Card", "purpose": "Verify pregnancy & checkups", "mandatory": true },
+      { "name": "Bank Passbook in Mother's Name", "purpose": "DBT maternity payment", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Expectant Mother's Name", "simpleExplanation": "Name matching your MCP card and bank passbook.", "example": "Swapna", "sensitive": false }
+    ],
+    "keywords": ["pregnant", "maternity", "mother", "delivery", "గర్భిణీ", "మాతృ", "గర్భవతి", "गर्भवती", "मातृत्व", "महिला"],
+    "rules": [
+      { "id": "r1", "label": "Applicant must be Female", "field": "gender", "operator": "eq", "value": "female" },
+      { "id": "r2", "label": "Currently pregnant / expectant mother", "field": "isPregnant", "operator": "boolTrue", "value": true },
+      { "id": "r3", "label": "Age 19 years or above", "field": "age", "operator": "gte", "value": 19 }
+    ]
+  },
+  {
+    "id": "pm-ujjwala",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY 2.0)",
+    "shortName": "PM Ujjwala 2.0",
+    "localNames": {
+      "te": "ప్రధాన మంత్రి ఉజ్వల యోజన (ఉచిత గ్యాస్ కనెక్షన్)",
+      "hi": "प्रधानमंत्री उज्ज्वला योजना (मुफ्त गैस कनेक्शन)"
+    },
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "stateScope": "ALL",
+    "category": "Women & Child",
+    "benefitSummary": "Deposit-free clean cooking LPG gas connection plus first refill and hotplate support for adult women from low-income households.",
+    "benefitAmount": "Free LPG + ₹1,600 Support",
+    "officialPortal": "https://www.pmuy.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "pmuy.gov.in",
+    "applicationMode": "PMUY Portal / Nearest Indane, HP, or BharatGas Distributor",
+    "applicationSteps": [
+      "Visit pmuy.gov.in or your nearest LPG distributor.",
+      "Choose your gas company (Indane, HP Gas, BharatGas) and fill Ujjwala 2.0 KYC.",
+      "Submit Ration Card / BPL proof and family declaration.",
+      "Collect free cylinder, regulator, and stove after verification."
+    ],
+    "documentsRequired": [
+      { "name": "Ration Card / BPL Certificate", "purpose": "Verify low-income household", "mandatory": true },
+      { "name": "Bank Passbook", "purpose": "LPG subsidy transfer", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Adult Woman Applicant Name", "simpleExplanation": "Connection is issued in the name of an adult woman of the household.", "example": "Sunita Devi", "sensitive": false }
+    ],
+    "keywords": ["gas", "lpg", "cylinder", "ujjwala", "cooking", "గ్యాస్", "సిలిండర్", "ఉజ్వల", "गैस", "सिलेंडर", "उज्ज्वला"],
+    "rules": [
+      { "id": "r1", "label": "Adult woman applicant (Female)", "field": "gender", "operator": "eq", "value": "female" },
+      { "id": "r2", "label": "Age 18 years or above", "field": "age", "operator": "gte", "value": 18 },
+      { "id": "r3", "label": "BPL Household", "field": "isBPL", "operator": "boolTrue", "value": true, "orGroup": "income" },
+      { "id": "r4", "label": "Annual income <= ₹1,50,000", "field": "annualIncomeINR", "operator": "lte", "value": 150000, "orGroup": "income" }
+    ]
+  },
+  {
+    "id": "pm-svanidhi",
+    "name": "PM SVANidhi — Street Vendor Micro-Credit Scheme",
+    "shortName": "PM SVANidhi",
+    "localNames": {
+      "te": "పిఎం స్వనిధి (వీధి వ్యాపారుల రుణ పథకం)",
+      "hi": "पीएम स्वनिधि (रेहड़ी-पटरी ऋण योजना)"
+    },
+    "ministry": "Ministry of Housing & Urban Affairs",
+    "stateScope": "ALL",
+    "category": "Livelihood & Credit",
+    "benefitSummary": "Collateral-free working capital loans (₹10,000 → ₹20,000 → ₹50,000) with 7% interest subsidy and digital cashback rewards.",
+    "benefitAmount": "₹10k – ₹50k Loan (7% Subsidy)",
+    "officialPortal": "https://pmsvanidhi.mohua.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "pmsvanidhi.mohua.gov.in",
+    "applicationMode": "PM SVANidhi Portal / CSC / Lending Bank",
+    "applicationSteps": [
+      "Visit pmsvanidhi.mohua.gov.in or a Common Service Centre.",
+      "Verify your Vending Certificate or Letter of Recommendation from your ULB.",
+      "Select your preferred nearby bank or MFI.",
+      "Repay on time via UPI to unlock higher tranches and cashback."
+    ],
+    "documentsRequired": [
+      { "name": "Certificate of Vending / ULB Recommendation Letter", "purpose": "Verify street vending activity", "mandatory": true },
+      { "name": "Bank Passbook & Active Mobile", "purpose": "Loan disbursement & UPI cashback", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "district", "label": "Vending Town / Ward", "simpleExplanation": "Town or city market area where you operate your stall/cart.", "example": "Secunderabad - Begum Bazar", "sensitive": false }
+    ],
+    "keywords": ["vendor", "hawker", "shop", "loan", "svanidhi", "cart", "వీధి వ్యాపారి", "రుణం", "रेहड़ी", "पटरी", "दुकान", "लोन"],
+    "rules": [
+      { "id": "r1", "label": "Occupation is Street Vendor or Self-Employed", "field": "occupation", "operator": "in", "value": ["street_vendor", "self_employed"] },
+      { "id": "r2", "label": "Age 18 years or above", "field": "age", "operator": "gte", "value": 18 }
+    ]
+  },
+  {
+    "id": "pm-vishwakarma",
+    "name": "PM Vishwakarma Yojana (Traditional Artisans & Craftspeople)",
+    "shortName": "PM Vishwakarma",
+    "localNames": {
+      "te": "పిఎం విశ్వకర్మ యోజన (చేతివృత్తిదారుల పథకం)",
+      "hi": "पीएम विश्वकर्मा योजना (कारीगर और शिल्पकार)"
+    },
+    "ministry": "Ministry of Micro, Small & Medium Enterprises (MSME)",
+    "stateScope": "ALL",
+    "category": "Livelihood & Credit",
+    "benefitSummary": "Recognition certificate, Rs. 15,000 toolkit e-voucher, ₹500/day skill training stipend, and 5% low-interest collateral-free credit up to Rs. 3 lakh.",
+    "benefitAmount": "₹15k Toolkit + ₹3L Loan",
+    "officialPortal": "https://pmvishwakarma.gov.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "pmvishwakarma.gov.in",
+    "applicationMode": "Common Service Centre (CSC) / pmvishwakarma.gov.in",
+    "applicationSteps": [
+      "Visit your nearest CSC with your family Ration Card and bank details.",
+      "Select your traditional trade (carpenter, tailor, blacksmith, potter, weaver, cobbler, mason, etc.).",
+      "Wait for 3-step verification by Gram Panchayat/ULB and District Committee.",
+      "Attend 5–7 day training and claim your ₹15,000 toolkit grant."
+    ],
+    "documentsRequired": [
+      { "name": "Ration Card / Family Details", "purpose": "One-per-family verification", "mandatory": true },
+      { "name": "Bank Passbook", "purpose": "Training stipend & loan credit", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Artisan Full Name", "simpleExplanation": "Name of the craftsperson applying under one of the 18 eligible trades.", "example": "Narasimha Chary", "sensitive": false }
+    ],
+    "keywords": ["artisan", "craft", "carpenter", "tailor", "potter", "vishwakarma", "చేతివృత్తి", "విశ్వకర్మ", "कारीगर", "बढ़ई", "दर्जी", "विश्वकर्मा"],
+    "rules": [
+      { "id": "r1", "label": "Occupation is Artisan / Traditional Craftsperson", "field": "occupation", "operator": "in", "value": ["artisan", "self_employed"] },
+      { "id": "r2", "label": "Age 18 years or above", "field": "age", "operator": "gte", "value": 18 }
+    ]
+  },
+  {
+    "id": "mgnrega",
+    "name": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
+    "shortName": "MGNREGA Job Card",
+    "localNames": {
+      "te": "ఉపాధి హామీ పథకం (MGNREGA 100 రోజుల పని)",
+      "hi": "मनरेगा (100 दिन रोजगार गारंटी)"
+    },
+    "ministry": "Ministry of Rural Development",
+    "stateScope": "ALL",
+    "category": "Livelihood & Credit",
+    "benefitSummary": "Legal guarantee of at least 100 days of paid unskilled wage employment per rural household per financial year.",
+    "benefitAmount": "100 Days Guaranteed Wage",
+    "officialPortal": "https://nrega.nic.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "nrega.nic.in",
+    "applicationMode": "Gram Panchayat Office / UMANG App",
+    "applicationSteps": [
+      "Apply for a Job Card at your Gram Panchayat (oral or written request).",
+      "Receive Job Card within 15 days and submit a work-demand application.",
+      "Work is allocated within 5 km (or unemployment allowance applies after 15 days).",
+      "Wages are transferred directly to your bank/post office account."
+    ],
+    "documentsRequired": [
+      { "name": "Rural Household Proof & Passport Photos", "purpose": "Issue household Job Card", "mandatory": true },
+      { "name": "Bank / Post Office Passbook", "purpose": "Weekly wage payment", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "district", "label": "Gram Panchayat & Village", "simpleExplanation": "Name of your rural village and panchayat.", "example": "Mahbubnagar - Jadcherla", "sensitive": false }
+    ],
+    "keywords": ["work", "labour", "wage", "employment", "rural", "mgnrega", "nrega", "ఉపాధి", "పని", "కూలి", "रोजगार", "मजदूरी", "मनरेगा"],
+    "rules": [
+      { "id": "r1", "label": "Household resides in a Rural area", "field": "areaType", "operator": "eq", "value": "rural" },
+      { "id": "r2", "label": "Adult member aged 18 years or above", "field": "age", "operator": "gte", "value": 18 },
+      { "id": "r3", "label": "Rural worker / farmer / unemployed / homemaker", "field": "occupation", "operator": "in", "value": ["daily_wage", "farmer", "unemployed", "homemaker"] }
+    ]
+  },
+  {
+    "id": "pm-mudra",
+    "name": "Pradhan Mantri MUDRA Yojana (PMMY Micro-Enterprise Loan)",
+    "shortName": "PM MUDRA Loan",
+    "localNames": {
+      "te": "పిఎం ముద్రా యోజన (చిన్న వ్యాపార రుణం)",
+      "hi": "प्रधानमंत्री मुद्रा योजना (व्यापार ऋण)"
+    },
+    "ministry": "Ministry of Finance",
+    "stateScope": "ALL",
+    "category": "Livelihood & Credit",
+    "benefitSummary": "Collateral-free micro-enterprise loans under Shishu (up to ₹50,000), Kishore (₹5L), and Tarun (₹10L) categories for small shops and services.",
+    "benefitAmount": "₹50,000 – ₹10,00,000 Loan",
+    "officialPortal": "https://www.mudra.org.in",
+    "lastVerifiedDate": "2026-03-01",
+    "sourceLabel": "mudra.org.in / jansamarth.in",
+    "applicationMode": "JanSamarth Portal / Public & Private Sector Banks",
+    "applicationSteps": [
+      "Visit jansamarth.in or your nearest bank branch.",
+      "Prepare a simple 1-page business plan and equipment/stock quotation.",
+      "Submit KYC, business address proof, and 6-month bank statement.",
+      "Receive sanction under Shishu, Kishore, or Tarun tier with zero collateral."
+    ],
+    "documentsRequired": [
+      { "name": "Simple Business Plan / Quotation", "purpose": "Show loan usage for shop/service", "mandatory": true },
+      { "name": "Bank Statement & Identity/Address Proof", "purpose": "Bank underwriting", "mandatory": true }
+    ],
+    "fieldExplanations": [
+      { "key": "applicantName", "label": "Business Owner Name", "simpleExplanation": "Name of the entrepreneur or proprietor.", "example": "Venkatesh", "sensitive": false }
+    ],
+    "keywords": ["business", "loan", "shop", "mudra", "enterprise", "వ్యాపారం", "రుణం", "ముద్రా", "व्यापार", "दुकान", "मुद्रा", "लोन"],
+    "rules": [
+      { "id": "r1", "label": "Age 18 years or above", "field": "age", "operator": "gte", "value": 18 },
+      { "id": "r2", "label": "Self-employed, artisan, small business, or starting enterprise", "field": "occupation", "operator": "in", "value": ["self_employed", "small_business", "artisan", "street_vendor", "unemployed"] },
+      { "id": "r3", "label": "Annual income <= ₹10,00,000", "field": "annualIncomeINR", "operator": "lte", "value": 1000000 }
+    ]
+  }
+]

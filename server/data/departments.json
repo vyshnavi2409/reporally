@@ -1,0 +1,158 @@
+[
+  {
+    "category": "water_supply",
+    "title": "Drinking Water Supply, Handpump & Pipeline",
+    "departmentName": "Municipal Water Works / State Jal Board (PHED)",
+    "portalName": "State Urban Grievance / Jal Jeevan Mission Portal",
+    "officialPortal": "https://pgportal.gov.in",
+    "helpline": "1916 / 1800-11-6446",
+    "nodalOfficer": "Assistant Executive Engineer (Water Supply)",
+    "escalationAuthority": "Superintending Engineer / Municipal Commissioner",
+    "slaDays": 7,
+    "keywords": [
+      "water", "drinking water", "tap", "pipeline", "leak", "handpump", "borewell", "dirty water", "tanker",
+      "paani", "pani", "nal", "pani nahi", "ganda paani", "पानी", "नल", "जल", "हैंडपंप",
+      "నీరు", "మంచినీరు", "తాగునీరు", "నల్లా", "పైప్", "నీళ్లు"
+    ]
+  },
+  {
+    "category": "electricity",
+    "title": "Power Outage, Transformer Fault & Electricity Billing",
+    "departmentName": "State Electricity Distribution Company (DISCOM / Urja Mitra)",
+    "portalName": "National Power Portal / State DISCOM 1912",
+    "officialPortal": "https://www.urjamitra.co.in",
+    "helpline": "1912",
+    "nodalOfficer": "Assistant Engineer (Operations — Sub-Division)",
+    "escalationAuthority": "Consumer Grievance Redressal Forum (CGRF)",
+    "slaDays": 3,
+    "keywords": [
+      "electricity", "power", "outage", "blackout", "transformer", "voltage", "meter", "electric bill", "pole", "wire",
+      "bijli", "light", "current", "खंभा", "बिजली", "ट्रांसफार्मर",
+      "కరెంటు", "విద్యుత్", "ట్రాన్స్‌ఫార్మర్", "లైట్", "మీటర్"
+    ]
+  },
+  {
+    "category": "roads_sanitation",
+    "title": "Roads, Potholes, Drainage, Garbage & Streetlights",
+    "departmentName": "Urban Local Body / Municipal Corporation / Gram Panchayat",
+    "portalName": "Swachhata MoHUA / Municipal Grievance Cell",
+    "officialPortal": "https://swachh.city",
+    "helpline": "1969",
+    "nodalOfficer": "Ward Sanitary Inspector / Municipal Junior Engineer",
+    "escalationAuthority": "Zonal Commissioner / District Panchayat Officer",
+    "slaDays": 7,
+    "keywords": [
+      "road", "pothole", "garbage", "trash", "drain", "drainage", "sewage", "streetlight", "cleaning", "sanitation",
+      "sadak", "gaddha", "kachra", "naali", "gandagi", "सड़क", "कचरा", "नाली", "गड्ढा",
+      "రోడ్డు", "గుంతలు", "చెత్త", "డ్రైనేజీ", "మురుగు", "వీధి దీపాలు"
+    ]
+  },
+  {
+    "category": "pension_dbt",
+    "title": "Pension, PM-KISAN & Direct Benefit Transfer (DBT) Delay",
+    "departmentName": "Department of Social Welfare / NSAP & PFMS Cell",
+    "portalName": "CPGRAMS / PM-KISAN Grievance",
+    "officialPortal": "https://pgportal.gov.in",
+    "helpline": "155261 / 1800-11-5526",
+    "nodalOfficer": "District Social Welfare Officer / Mandal Nodal Officer",
+    "escalationAuthority": "District Collector / State Director of Social Welfare",
+    "slaDays": 15,
+    "keywords": [
+      "pension", "dbt", "installment", "pm-kisan", "pm kisan", "rythu bharosa", "bank credit", "payment pending", "scholarship money",
+      "paisa nahi aaya", "kist", "पेंशन", "किस्त", "पैसा", "खाते में नहीं",
+      "పెన్షన్", "డబ్బులు", "కిస్తీ", "రైతు భరోసా", "అకౌంట్"
+    ]
+  },
+  {
+    "category": "ration_pds",
+    "title": "Ration Card, Fair Price Shop & Food Grain Issue",
+    "departmentName": "Department of Food & Civil Supplies (NFSA)",
+    "portalName": "National Food Security Portal (NFSA Grievance)",
+    "officialPortal": "https://nfsa.gov.in",
+    "helpline": "1967",
+    "nodalOfficer": "District Supply Officer (DSO) / Mandal Revenue Officer",
+    "escalationAuthority": "State Food Commission / District Vigilance Committee",
+    "slaDays": 10,
+    "keywords": [
+      "ration", "fair price", "dealer", "rice", "wheat", "food grain", "weighing", "epos",
+      "kotedar", "anaaj", "राशन", "कोटेदार", "अनाज", "चावल",
+      "రేషన్", "బియ్యం", "డీలర్", "ఆహారం"
+    ]
+  },
+  {
+    "category": "healthcare",
+    "title": "Government Hospital, Ayushman Card & Medicine Shortage",
+    "departmentName": "Office of Chief Medical & Health Officer (CMHO) / NHA",
+    "portalName": "PM-JAY Grievance Redressal / State Health Portal",
+    "officialPortal": "https://cgrms.pmjay.gov.in",
+    "helpline": "14555 / 104",
+    "nodalOfficer": "District Nodal Officer (Health / PM-JAY)",
+    "escalationAuthority": "State Health Agency / Director of Public Health",
+    "slaDays": 7,
+    "keywords": [
+      "hospital", "doctor", "medicine", "ayushman", "clinic", "phc", "ambulance", "health", "treatment",
+      "dawai", "अस्पताल", "दवाई", "डॉक्टर", "आयुष्मान",
+      "ఆసుపత్రి", "మందులు", "డాక్టర్", "ఆరోగ్య", "ఆయుష్మాన్"
+    ]
+  },
+  {
+    "category": "education_scholarship",
+    "title": "School Infrastructure & Scholarship Verification Delay",
+    "departmentName": "District Education Officer (DEO) / NSP Grievance Cell",
+    "portalName": "National Scholarship Portal / State Education Grievance",
+    "officialPortal": "https://scholarships.gov.in",
+    "helpline": "0120-6619540",
+    "nodalOfficer": "District Education / Welfare Nodal Officer",
+    "escalationAuthority": "State Commissioner of Education / Welfare",
+    "slaDays": 15,
+    "keywords": [
+      "school", "teacher", "scholarship", "college", "student", "midday meal", "hostel", "tuition",
+      "स्कूल", "छात्रवृत्ति", "कॉलेज",
+      "స్కూల్", "పాఠశాల", "స్కాలర్‌షిప్", "విద్యార్థి", "హాస్టల్"
+    ]
+  },
+  {
+    "category": "land_revenue",
+    "title": "Land Record, Mutation & Income/Caste Certificate Delay",
+    "departmentName": "Tehsildar / Mandal Revenue Office (District Revenue Dept.)",
+    "portalName": "State MeeSeva / e-District Grievance Portal",
+    "officialPortal": "https://pgportal.gov.in",
+    "helpline": "1100 / State Citizen Call Centre",
+    "nodalOfficer": "Tehsildar / Mandal Revenue Officer (MRO)",
+    "escalationAuthority": "Revenue Divisional Officer (RDO) / District Collector",
+    "slaDays": 15,
+    "keywords": [
+      "land", "passbook", "patta", "mutation", "certificate", "caste certificate", "income certificate", "tehsil", "patwari", "dharani",
+      "zameen", "तहसील", "पटवारी", "प्रमाण पत्र", "जमीन",
+      "భూమి", "పట్టా", "పాస్‌బుక్", "ధరణి", "సర్టిఫికెట్", "తహసీల్దార్"
+    ]
+  },
+  {
+    "category": "police_safety",
+    "title": "Public Safety, Harassment & Emergency Civic Nuisance",
+    "departmentName": "Local Police Station / District SP Public Grievance Cell",
+    "portalName": "National Emergency & State Citizen Police Portal",
+    "officialPortal": "https://digitalpolice.gov.in",
+    "helpline": "112",
+    "nodalOfficer": "Station House Officer (SHO)",
+    "escalationAuthority": "Deputy Superintendent of Police / District SP",
+    "slaDays": 3,
+    "keywords": [
+      "police", "safety", "theft", "harassment", "threat", "fir", "crime", "emergency",
+      "पुलिस", "सुरक्षा", "चोरी",
+      "పోలీసు", "రక్షణ", "భద్రత", "దొంగతనం"
+    ]
+  },
+  {
+    "category": "general_cpgrams",
+    "title": "General Public Service & Administrative Grievance",
+    "departmentName": "Centralized Public Grievance Redress & Monitoring System (CPGRAMS)",
+    "portalName": "CPGRAMS Official Portal",
+    "officialPortal": "https://pgportal.gov.in",
+    "helpline": "1800-11-1555",
+    "nodalOfficer": "District Public Grievance Officer",
+    "escalationAuthority": "Directorate of Public Grievances / State Chief Secretary Cell",
+    "slaDays": 21,
+    "keywords": ["grievance", "complaint", "office", "delay", "officer", "शिकायत", "ఫిర్యాదు", "సమస్య"]
+  }
+]

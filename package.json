@@ -1,0 +1,25 @@
+{
+  "name": "jansahayak-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JanSahayak AI - Multilingual Voice-First Citizen Assistant for Schemes, Eligibility, Forms & Civic Complaints",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "test": "node --test server/tests/accuracy.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^0.14.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
