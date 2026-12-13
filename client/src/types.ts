@@ -2,6 +2,7 @@ export type LanguageCode = 'en-IN' | 'te-IN' | 'hi-IN';
 
 export type ActiveTab =
   | 'dashboard'
+  | 'citizen-dashboard'
   | 'schemes'
   | 'eligibility'
   | 'forms'
@@ -15,7 +16,7 @@ export interface AuthUser {
   email: string;
   state?: string;
   preferredLanguage: LanguageCode;
-  authProvider: 'local' | 'google' | 'google-demo';
+  authProvider: 'local';
   avatarUrl?: string;
   consentGiven: boolean;
 }

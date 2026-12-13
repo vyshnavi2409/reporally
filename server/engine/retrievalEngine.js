@@ -1,9 +1,4 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SCHEMES = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../data/schemes.json'), 'utf8'));
+import SCHEMES from '../data/schemes.json' with { type: 'json' };
 
 const MULTILINGUAL_SYNONYMS = {
   farmer: ['farmer', 'kisan', 'agriculture', 'crop', 'land', 'rythu', 'రైతు', 'వ్యవసాయం', 'భూమి', 'किसान', 'खेती'],

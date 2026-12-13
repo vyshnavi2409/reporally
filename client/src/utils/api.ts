@@ -12,9 +12,17 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
     headers: { 'Content-Type': 'application/json', ...(options?.headers || {}) },
     ...options,
   });
-  const json = await res.json();
-  if (!res.ok || !json.ok) {
-    throw new Error(json.error || `Request failed (${res.status})`);
+  const raw = await res.text();
+  let json: any = null;
+  if (raw) {
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      throw new Error(`Server returned invalid response (${res.status}). Make sure the backend API is running.`);
+    }
+  }
+  if (!res.ok || !json?.ok) {
+    throw new Error(json?.error || `Request failed (${res.status}). Please retry.`);
   }
   return json.data as T;
 }
@@ -145,8 +153,6 @@ export const api = {
       body: JSON.stringify({ apiKey }),
     }),
 
-  authConfig: () => request<{ googleOAuthConfigured: boolean }>('/api/auth/config'),
-
   signup: (payload: {
     name: string;
     email: string;
@@ -169,11 +175,5 @@ export const api = {
   me: (token: string) =>
     request<{ user: AuthUser }>('/api/auth/me', {
       headers: { Authorization: `Bearer ${token}` },
-    }),
-
-  googleDemoLogin: (email = 'citizen.demo@gmail.com', name = 'Ravi Kumar (Google Demo)') =>
-    request<{ token: string; user: AuthUser; isDemoOAuth: boolean }>('/api/auth/google/demo', {
-      method: 'POST',
-      body: JSON.stringify({ email, name }),
     }),
 };

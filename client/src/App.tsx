@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { api } from './utils/api';
 import { DashboardHome } from './components/DashboardHome';
+import { CitizenDashboard } from './components/CitizenDashboard';
 import { ChatAssistant } from './components/ChatAssistant';
 import { FindSchemesView } from './components/FindSchemesView';
 import { EligibilityCheckerView } from './components/EligibilityCheckerView';
@@ -37,7 +38,6 @@ export function App() {
 
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
-  const [googleOAuthConfigured, setGoogleOAuthConfigured] = useState(false);
   const [geminiConfigured, setGeminiConfigured] = useState(false);
   const [storageMode, setStorageMode] = useState('local-json-fallback');
   const [showSettings, setShowSettings] = useState(false);
@@ -58,30 +58,23 @@ export function App() {
   useEffect(() => {
     (async () => {
       try {
-        const params = new URLSearchParams(window.location.search);
-        const urlToken = params.get('authToken');
-        if (urlToken) {
-          localStorage.setItem('jansahayak_token', urlToken);
-          window.history.replaceState({}, document.title, window.location.pathname);
-        }
-        const savedToken = urlToken || localStorage.getItem('jansahayak_token');
+        const savedToken = localStorage.getItem('jansahayak_token');
 
-        const [h, s, ev, authCfg] = await Promise.all([
+        const [h, s, ev] = await Promise.all([
           api.health(),
           api.getSchemes(),
           api.evaluate({}),
-          api.authConfig(),
         ]);
         setGeminiConfigured(h.geminiConfigured);
         setStorageMode(h.storageMode);
         setSchemes(s.schemes);
         setEvaluation(ev.evaluation);
-        setGoogleOAuthConfigured(authCfg.googleOAuthConfigured);
 
         if (savedToken) {
           try {
             const meRes = await api.me(savedToken);
             setCurrentUser(meRes.user);
+            setActiveTab('citizen-dashboard');
             setProfile((prev) => ({
               ...prev,
               name: prev.name || meRes.user.name,
@@ -106,12 +99,13 @@ export function App() {
       name: prev.name || user.name,
       state: prev.state || user.state || undefined,
     }));
-    setActiveTab('dashboard');
+    setActiveTab('citizen-dashboard');
   };
 
   const handleLogout = () => {
     localStorage.removeItem('jansahayak_token');
     setCurrentUser(null);
+    setActiveTab('dashboard');
   };
 
   const refreshEligibility = async (nextProfile: CitizenProfile) => {
@@ -240,6 +234,7 @@ export function App() {
   };
 
   const navItems: { id: ActiveTab; label: string; badge?: number }[] = [
+    ...(currentUser ? [{ id: 'citizen-dashboard' as ActiveTab, label: 'Dashboard' }] : []),
     { id: 'schemes', label: 'Find Schemes' },
     {
       id: 'eligibility',
@@ -270,7 +265,7 @@ export function App() {
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <button
-            onClick={() => setActiveTab('dashboard')}
+            onClick={() => setActiveTab(currentUser ? 'citizen-dashboard' : 'dashboard')}
             className="text-left flex items-center gap-2"
           >
             <span className="font-extrabold text-xl tracking-tight text-[#111827]">
@@ -362,12 +357,14 @@ export function App() {
         {/* Mobile Nav Strip */}
         <div className="md:hidden px-4 pb-2 flex items-center gap-1.5 overflow-x-auto">
           <button
-            onClick={() => setActiveTab('dashboard')}
+            onClick={() => setActiveTab(currentUser ? 'citizen-dashboard' : 'dashboard')}
             className={`px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap ${
-              activeTab === 'dashboard' ? 'bg-[#111827] text-white' : 'bg-slate-100 text-slate-700'
+              activeTab === 'dashboard' || activeTab === 'citizen-dashboard'
+                ? 'bg-[#111827] text-white'
+                : 'bg-slate-100 text-slate-700'
             }`}
           >
-            Home
+            {currentUser ? 'Dashboard' : 'Home'}
           </button>
           {navItems.map((item) => (
             <button
@@ -397,6 +394,17 @@ export function App() {
           />
         ) : (
           <div className="max-w-5xl mx-auto px-4 py-8">
+            {activeTab === 'citizen-dashboard' && currentUser && (
+              <CitizenDashboard
+                user={currentUser}
+                language={language}
+                evaluation={evaluation}
+                onNavigate={setActiveTab}
+                onOpenVoiceDrawer={() => setIsAssistantOpen(true)}
+                onRunDemoScenario={handleRunDemoScenario}
+              />
+            )}
+
             {activeTab === 'schemes' && (
               <FindSchemesView
                 language={language}
@@ -453,10 +461,9 @@ export function App() {
               <AuthView
                 mode={activeTab}
                 language={language}
-                googleOAuthConfigured={googleOAuthConfigured}
                 onSwitchMode={(m) => setActiveTab(m)}
                 onAuthSuccess={handleAuthSuccess}
-                onContinueAsGuest={() => setActiveTab('dashboard')}
+                onContinueAsGuest={() => setActiveTab(currentUser ? 'citizen-dashboard' : 'dashboard')}
               />
             )}
           </div>
@@ -499,16 +506,16 @@ export function App() {
           <div className="space-y-2">
             <p className="font-semibold text-[#111827]">Trust &amp; Account</p>
             <ul className="space-y-1.5 text-slate-600">
-              <li><button onClick={() => setActiveTab('login')} className="hover:text-[#111827]">Log In / Google OAuth</button></li>
+              <li><button onClick={() => setActiveTab('login')} className="hover:text-[#111827]">Log In</button></li>
               <li><button onClick={() => setActiveTab('signup')} className="hover:text-[#111827]">Create Account</button></li>
               <li className="text-slate-400">Verified: 2026-03-01</li>
             </ul>
           </div>
         </div>
 
-        {/* Oversized Editorial Brand Wordmark */}
-        <div className="max-w-6xl mx-auto px-4 select-none pointer-events-none">
-          <p className="sarvam-wordmark-fill font-extrabold tracking-tighter text-[15vw] sm:text-[130px] leading-[0.82] text-center opacity-90">
+        {/* Clean Editorial Brand Wordmark (unclipped) */}
+        <div className="max-w-6xl mx-auto px-4 pt-2 pb-10 select-none pointer-events-none">
+          <p className="sarvam-wordmark-fill font-extrabold tracking-tight text-5xl sm:text-7xl md:text-8xl leading-[1.15] text-center opacity-90">
             jansahayak
           </p>
         </div>

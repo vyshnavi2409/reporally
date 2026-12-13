@@ -31,16 +31,12 @@ import {
   findUserByEmail,
   findUserById,
   createUser,
-  upsertGoogleUser,
 } from './db/store.js';
 import {
   hashPassword,
   verifyPassword,
   signToken,
   verifyToken,
-  isGoogleOAuthConfigured,
-  buildGoogleAuthUrl,
-  exchangeGoogleCode,
 } from './services/authService.js';
 
 dotenv.config();
@@ -309,11 +305,7 @@ app.post('/api/config/key', (req, res) => {
   return ok(res, { geminiConfigured: isGeminiConfigured() });
 });
 
-// --- Authentication & Google OAuth Endpoints ---
-app.get('/api/auth/config', (_req, res) => {
-  return ok(res, { googleOAuthConfigured: isGoogleOAuthConfigured() });
-});
-
+// --- Authentication Endpoints (Email & Password) ---
 app.post('/api/auth/signup', async (req, res) => {
   const { name = '', email = '', password = '', state = '', preferredLanguage = 'en-IN', consentGiven = false } =
     req.body || {};
@@ -366,45 +358,6 @@ app.get('/api/auth/me', async (req, res) => {
   const user = await findUserById(payload.sub);
   if (!user) return fail(res, 'User not found.', 404);
   return ok(res, { user });
-});
-
-app.get('/api/auth/google', (req, res) => {
-  if (!isGoogleOAuthConfigured()) {
-    return fail(
-      res,
-      'Google OAuth credentials (GOOGLE_CLIENT_ID & GOOGLE_CLIENT_SECRET) are not configured on the server.',
-      501
-    );
-  }
-  return res.redirect(buildGoogleAuthUrl(req));
-});
-
-app.get('/api/auth/google/callback', async (req, res) => {
-  const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:5175').trim();
-  const code = String(req.query.code || '');
-  if (!code) {
-    return res.redirect(`${frontendUrl}/?authError=missing_code`);
-  }
-  try {
-    const profile = await exchangeGoogleCode(code, req);
-    const user = await upsertGoogleUser({ ...profile, authProvider: 'google' });
-    const token = signToken(user);
-    return res.redirect(`${frontendUrl}/?authToken=${encodeURIComponent(token)}`);
-  } catch (err) {
-    return res.redirect(`${frontendUrl}/?authError=${encodeURIComponent(err.message)}`);
-  }
-});
-
-app.post('/api/auth/google/demo', async (req, res) => {
-  const { email = 'citizen.demo@gmail.com', name = 'Ravi Kumar (Google Demo)' } = req.body || {};
-  const user = await upsertGoogleUser({
-    googleSub: `demo-sub-${email}`,
-    email,
-    name,
-    authProvider: 'google-demo',
-  });
-  const token = signToken(user);
-  return ok(res, { token, user, isDemoOAuth: true });
 });
 
 // Serve built Vite frontend for single-service Node/Render deployments

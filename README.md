@@ -35,10 +35,7 @@ A multilingual, voice-first AI citizen assistant built for **Track 05 (Citizens:
    GEMINI_API_KEY=your_key_here
    PORT=3005
    DATABASE_URL=
-   FRONTEND_URL=http://localhost:5175
    SESSION_SECRET=jansahayak-dev-secret
-   GOOGLE_CLIENT_ID=
-   GOOGLE_CLIENT_SECRET=
    ```
    *(If `DATABASE_URL` is omitted, the app runs seamlessly with local JSON persistence; if `GEMINI_API_KEY` is omitted, it runs with the deterministic multilingual engine.)*
 2. *(Optional PostgreSQL setup)* Apply `server/db/schema.sql` to your Postgres database:

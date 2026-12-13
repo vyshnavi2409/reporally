@@ -6,7 +6,6 @@ import type { AuthUser, LanguageCode } from '../types';
 interface AuthViewProps {
   mode: 'login' | 'signup';
   language: LanguageCode;
-  googleOAuthConfigured: boolean;
   onSwitchMode: (mode: 'login' | 'signup') => void;
   onAuthSuccess: (token: string, user: AuthUser) => void;
   onContinueAsGuest: () => void;
@@ -15,7 +14,6 @@ interface AuthViewProps {
 export const AuthView: React.FC<AuthViewProps> = ({
   mode,
   language,
-  googleOAuthConfigured,
   onSwitchMode,
   onAuthSuccess,
   onContinueAsGuest,
@@ -54,23 +52,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
     }
   };
 
-  const handleGoogleClick = async () => {
-    setError(null);
-    if (googleOAuthConfigured) {
-      window.location.href = '/api/auth/google';
-      return;
-    }
-    setLoading(true);
-    try {
-      const res = await api.googleDemoLogin();
-      onAuthSuccess(res.token, res.user);
-    } catch (err: any) {
-      setError(err.message || 'Google demo login failed.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="py-6 flex justify-center">
       <div className="bg-white border border-slate-200 shadow-lg shadow-slate-900/5 w-full max-w-md rounded-3xl p-6 sm:p-8 space-y-5">
@@ -83,7 +64,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           </h1>
           <p className="text-xs text-slate-600 mt-1.5">
             {mode === 'login'
-              ? 'Sign in to access your saved scheme drafts and grievances.'
+              ? 'Sign in with your email and password to access saved drafts.'
               : 'Optional account to save eligibility sessions & drafts with consent.'}
           </p>
         </div>
@@ -114,47 +95,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
           >
             Sign up
           </button>
-        </div>
-
-        {/* Google OAuth Button */}
-        <div className="space-y-1.5">
-          <button
-            type="button"
-            onClick={handleGoogleClick}
-            disabled={loading}
-            className="w-full flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-full bg-white text-[#111827] border border-slate-300 font-semibold text-xs hover:bg-slate-50 transition-colors disabled:opacity-60 shadow-2xs"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
-              />
-            </svg>
-            {googleOAuthConfigured ? 'Continue with Google' : 'Continue with Google (Demo OAuth)'}
-          </button>
-          {!googleOAuthConfigured && (
-            <p className="text-[10px] text-center text-slate-500">
-              Demo Google OAuth active. Set GOOGLE_CLIENT_ID &amp; SECRET in .env for live OAuth.
-            </p>
-          )}
-        </div>
-
-        <div className="flex items-center gap-3">
-          <div className="flex-1 h-px bg-slate-200" />
-          <span className="text-[11px] text-slate-400">or with email</span>
-          <div className="flex-1 h-px bg-slate-200" />
         </div>
 
         {error && (

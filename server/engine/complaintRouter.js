@@ -1,11 +1,4 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DEPARTMENTS = JSON.parse(
-  fs.readFileSync(path.resolve(__dirname, '../data/departments.json'), 'utf8')
-);
+import DEPARTMENTS from '../data/departments.json' with { type: 'json' };
 
 export function getAllDepartments() {
   return DEPARTMENTS;
